@@ -1,0 +1,1368 @@
+BUILD A COMPLETE REAL-TIME SMART WAREHOUSE OPERATIONS & ORDER FULFILLMENT SYSTEM
+
+Build this as a polished, production-style hackathon application.
+
+The goal is NOT to create a basic CRUD dashboard.
+
+The system must behave like a real warehouse control and decision-making platform where real user actions immediately affect inventory, orders, calculations, alerts, recommendations, analytics, and notifications.
+
+==================================================
+TECH STACK
+==================================================
+
+Frontend:
+- React
+- Vite
+- JavaScript or TypeScript
+- Modern CSS / Tailwind CSS
+- Responsive desktop-first interface
+
+Backend/serverless:
+- Supabase
+- Supabase PostgreSQL
+- Supabase Realtime
+- Supabase Edge Functions
+
+Integrations:
+- Gemini API for AI assistant
+- SMTP/email service for email
+- Twilio WhatsApp API
+- Twilio SMS API
+- Browser Notification API for desktop notifications
+
+DO NOT use Python.
+DO NOT use FastAPI.
+DO NOT create a separate backend server.
+
+Supabase Edge Functions must be used for operations requiring secret API keys such as Gemini, Twilio and email.
+
+==================================================
+CORE PRODUCT
+==================================================
+
+Build a Smart Warehouse Operations & Order Fulfillment System that manages:
+
+Inventory
+→ Orders
+→ Priority
+→ Allocation
+→ Picking
+→ Packing
+→ Quality Check
+→ Dispatch
+→ Exceptions
+→ Analytics
+→ Decision Making
+→ Notifications
+→ AI Assistance
+
+The system must follow:
+
+EXCEPTION
+→ ANALYSIS
+→ DECISION
+→ RECOMMENDATION
+→ ACTION
+→ RESOLUTION
+
+The application must explain WHY important decisions are made.
+
+==================================================
+IMPORTANT REQUIREMENT
+==================================================
+
+EVERY FEATURE MUST ACTUALLY WORK.
+
+Do not create fake buttons.
+
+Do not create fake database changes.
+
+Do not create fake notification statuses.
+
+Do not use random simulated inventory changes.
+
+Do not use fake "sent" messages.
+
+Do not create Crisis Mode.
+
+Do not create Stress Test Mode.
+
+Do not create Demo Mode.
+
+Do not require the user to press Enter for normal operations.
+
+Button clicks must execute the actual operation.
+
+All important data must be stored persistently in Supabase.
+
+Refreshing or restarting the application must NOT erase data.
+
+==================================================
+REAL-TIME ARCHITECTURE
+==================================================
+
+Supabase must be the source of truth.
+
+Use Supabase Realtime for:
+
+- Inventory
+- Orders
+- Allocations
+- Picking
+- Packing
+- QC
+- Dispatch
+- Exceptions
+- Alerts
+- Notifications
+- Analytics
+
+When one operation changes data, all relevant UI sections must update automatically.
+
+NO page refresh.
+
+Example:
+
+User removes 5 units.
+
+Immediately:
+
+Inventory updated
+→ shortage recalculated
+→ affected orders recalculated
+→ risk recalculated
+→ potential loss recalculated
+→ recommendation updated
+→ alert created
+→ Notification Center updated
+→ Dashboard updated
+→ Analytics updated
+
+==================================================
+MAIN SIDEBAR
+==================================================
+
+Create sidebar navigation:
+
+Dashboard
+Inventory
+Orders
+Allocation
+Picking
+Packing
+Quality Check
+Dispatch
+Exceptions
+Analytics
+🔔 Notifications
+🤖 Warehouse AI
+⚙ Settings
+
+Show notification badges where appropriate.
+
+==================================================
+1. DASHBOARD
+==================================================
+
+Create a professional real-time warehouse dashboard.
+
+Display:
+
+- Total products
+- Total stock
+- Available stock
+- Reserved stock
+- Damaged stock
+- Low-stock products
+- Out-of-stock products
+- Pending orders
+- Critical orders
+- Orders at risk
+- Picking orders
+- Packing orders
+- QC orders
+- Ready orders
+- Dispatched orders
+- Critical alerts
+- Inventory value
+- Potential loss
+- Fulfillment rate
+- Reorder recommendations
+- Current bottlenecks
+
+Dashboard must update automatically from Supabase.
+
+==================================================
+2. INVENTORY MANAGEMENT
+==================================================
+
+Users must be able to:
+
+- Add product
+- Edit product
+- Delete product
+- Add stock
+- Remove stock
+- Transfer stock
+- Reserve stock
+- Release stock
+- Report damaged stock
+- Report missing stock
+- Search products
+- Filter products
+- Sort products
+- View product details
+
+Product fields:
+
+Product name
+SKU
+Category
+Warehouse/location
+Bin
+Total stock
+Reserved stock
+Damaged stock
+Minimum stock
+Reorder level
+Reorder quantity
+Unit price
+Supplier
+
+Calculate:
+
+AVAILABLE STOCK =
+TOTAL STOCK - RESERVED STOCK - DAMAGED STOCK
+
+Every inventory operation must create an inventory transaction.
+
+Store:
+
+Transaction ID
+Product
+Type
+Quantity
+Previous stock
+New stock
+User/action
+Timestamp
+Reason
+
+==================================================
+3. REAL-TIME INVENTORY CHANGES
+==================================================
+
+When the user adds/removes/transfers stock:
+
+Immediately update:
+
+Inventory
+Dashboard
+Orders
+Allocation
+Risk
+Alerts
+Analytics
+Potential loss
+
+No refresh.
+
+Example:
+
+Before:
+Stock = 20
+
+User removes:
+8
+
+After:
+Stock = 12
+
+The entire application immediately reflects 12.
+
+==================================================
+4. ORDER MANAGEMENT
+==================================================
+
+Users can create orders.
+
+Order fields:
+
+Order ID
+Customer
+Items
+Quantities
+Order value
+Delivery deadline
+Priority
+Status
+Created time
+
+Statuses:
+
+Created
+Allocated
+Picking
+Packing
+Quality Check
+Ready
+Dispatched
+Delivered
+Cancelled
+Exception
+At Risk
+
+Allow users to:
+
+- Create order
+- Edit order
+- Cancel order
+- View order
+- Allocate order
+- Start picking
+- Complete picking
+- Start packing
+- Complete packing
+- Start QC
+- Pass/fail QC
+- Dispatch order
+
+==================================================
+5. SMART ORDER PRIORITIZATION
+==================================================
+
+Automatically determine:
+
+LOW
+MEDIUM
+HIGH
+CRITICAL
+
+Use real factors:
+
+- Delivery deadline
+- Remaining time
+- Order value
+- Stock availability
+- Order age
+- Current warehouse capacity
+- Existing higher-priority orders
+- Risk of missing dispatch
+
+Show the reason.
+
+Example:
+
+"CRITICAL because the order deadline is approaching, only 40% of required inventory is available, and the order value is ₹18,500."
+
+Do not simply display "Critical".
+
+Explain WHY.
+
+==================================================
+6. INVENTORY ALLOCATION ENGINE
+==================================================
+
+When an order is created or inventory changes, calculate:
+
+Required quantity
+Available quantity
+Reserved quantity
+Shortage
+Excess
+Affected orders
+
+If insufficient inventory exists, make a recommendation.
+
+Example:
+
+Order A:
+Priority CRITICAL
+Required = 10
+Available = 7
+
+Order B:
+Priority LOW
+Required = 5
+
+Decision:
+
+Allocate 7 units to Order A.
+
+Hold Order B.
+
+Reason:
+
+"Order A has higher priority and an earlier deadline."
+
+Other possible recommendations:
+
+- Allocate
+- Partial allocation
+- Hold order
+- Transfer inventory
+- Reorder inventory
+- Wait for replenishment
+
+==================================================
+7. DECISION EXPLANATIONS
+==================================================
+
+For every important system decision display:
+
+WHAT HAPPENED?
+WHY?
+WHAT IS AFFECTED?
+WHAT SHOULD BE DONE?
+WHAT HAPPENS IF NOTHING IS DONE?
+
+Examples:
+
+WHY IS THIS ORDER AT RISK?
+
+"Order #1042 requires 15 units but only 7 usable units are available. The shortage is 8 units and the dispatch deadline is 2 hours away."
+
+WHY WAS THIS ORDER PRIORITIZED?
+
+"Order #1042 has an earlier deadline and higher business impact than Order #1047."
+
+WHY IS REORDER RECOMMENDED?
+
+"Available stock is below the reorder level and current pending demand exceeds the remaining usable inventory."
+
+==================================================
+8. SHORTAGE CALCULATIONS
+==================================================
+
+Implement real calculations.
+
+For every shortage calculate:
+
+Required
+Available
+Shortage
+Affected orders
+Order value at risk
+Potential business loss
+Time remaining
+Risk level
+Recommended action
+
+Example:
+
+Required: 15
+Available: 7
+Shortage: 8
+
+Order value:
+₹18,500
+
+Potential loss:
+₹18,500
+
+Recommended action:
+Transfer 8 units from Warehouse B.
+
+Never hard-code these values.
+
+==================================================
+9. LOSS / CONSEQUENCE ENGINE
+==================================================
+
+The system must show the consequence of NOT resolving a problem.
+
+For important issues calculate:
+
+Current potential loss
+Order value at risk
+Inventory loss
+Expected additional loss
+Deadline risk
+
+Example:
+
+CRITICAL SHORTAGE
+
+Current potential loss:
+₹18,500
+
+If unresolved:
+Order may miss dispatch deadline.
+
+Potential business impact:
+₹18,500
+
+If the user resolves the issue:
+
+Recalculate everything.
+
+Example:
+
+Before:
+Potential loss = ₹18,500
+
+User transfers stock.
+
+After:
+Shortage = 0
+Potential loss = ₹0
+Order risk = LOW
+Alert = Resolved
+
+All values update in real time.
+
+==================================================
+10. ACTION VS NO-ACTION
+==================================================
+
+For every important problem show:
+
+RECOMMENDED ACTION
+
+[Transfer Stock]
+
+CURRENT STATUS
+
+Waiting for action
+
+POTENTIAL LOSS
+
+₹18,500
+
+DEADLINE
+
+18:30
+
+If the user does not resolve it and the deadline approaches:
+
+Increase risk
+Update potential loss
+Update alert
+Update dashboard
+Send configured notifications
+
+All in real time.
+
+==================================================
+11. REORDER ENGINE
+==================================================
+
+When inventory falls below reorder level:
+
+Show:
+
+REORDER RECOMMENDED
+
+Current stock
+Minimum stock
+Pending demand
+Reorder level
+Recommended reorder quantity
+Supplier
+Reason
+
+Calculate recommended quantity using actual demand/pending orders.
+
+Allow the user to record the reorder action.
+
+==================================================
+12. PICKING
+==================================================
+
+Create picking management.
+
+Show:
+
+Order
+Items
+Location/bin
+Quantity
+Picker
+Status
+Start time
+Completion time
+
+Allow:
+
+Start Picking
+Complete Picking
+Report Picking Exception
+
+Optimize/recommend picking order based on location where practical.
+
+==================================================
+13. PACKING
+==================================================
+
+Track:
+
+Order
+Packing status
+Package
+Timestamp
+Packing exception
+
+Allow:
+
+Start Packing
+Complete Packing
+Report Problem
+
+==================================================
+14. QUALITY CHECK
+==================================================
+
+Track:
+
+Order
+QC status
+Checker
+Result
+Timestamp
+Notes
+
+Allow:
+
+Pass
+Fail
+Report Issue
+
+If QC fails:
+
+Create exception
+Update order
+Create alert
+Recalculate risk
+
+==================================================
+15. DISPATCH
+==================================================
+
+Track:
+
+Order
+Dispatch status
+Carrier
+Tracking reference
+Dispatch time
+
+Allow:
+
+Mark Ready
+Dispatch
+Cancel
+Report Dispatch Delay
+
+==================================================
+16. EXCEPTION MANAGEMENT
+==================================================
+
+Support:
+
+Damaged item
+Missing item
+Wrong item
+Quantity mismatch
+Picking failure
+Packing failure
+QC failure
+Stock shortage
+Dispatch delay
+
+Every exception must produce:
+
+EXCEPTION
+→ WHY
+→ DECISION
+→ RECOMMENDATION
+→ RESOLUTION
+
+==================================================
+17. BOTTLENECK DETECTION
+==================================================
+
+Analyze timestamps and workflow status.
+
+Identify bottlenecks such as:
+
+"Picking is currently the slowest stage."
+
+"Packing has 35% more pending work than the previous hour."
+
+"QC is delaying 8 orders."
+
+Show:
+
+Bottleneck
+Affected orders
+Estimated delay
+Recommended action
+
+==================================================
+18. ANALYTICS
+==================================================
+
+Create analytics for:
+
+- Inventory movement
+- Stock trends
+- Order volume
+- Fulfillment rate
+- Order delays
+- Picking performance
+- Packing performance
+- QC failures
+- Dispatch performance
+- Stockout frequency
+- Inventory value
+- Potential loss
+- Resolved loss
+- Current risk
+- Bottlenecks
+
+Use real Supabase data.
+
+Charts must update when data changes.
+
+==================================================
+19. INTERNAL NOTIFICATION CENTER
+==================================================
+
+Add:
+
+🔔 Notifications
+
+to sidebar.
+
+This is always available inside the website.
+
+Show:
+
+- Unread notifications
+- Critical
+- High
+- Medium
+- Low
+- Informational
+- Notification history
+
+Each notification contains:
+
+Title
+Message
+Severity
+Related order/product
+Reason
+Recommendation
+Time
+Status
+
+Allow:
+
+Mark as read
+Mark all as read
+Open related item
+Filter notifications
+
+Use Supabase Realtime.
+
+==================================================
+20. NOTIFICATION SETTINGS
+==================================================
+
+Inside Settings → Alerts:
+
+Provide independent controls:
+
+📧 EMAIL
+[ON/OFF]
+
+💬 WHATSAPP
+[ON/OFF]
+
+📱 SMS
+[ON/OFF]
+
+🖥 DESKTOP
+[ON/OFF]
+
+Persist these settings in Supabase.
+
+==================================================
+21. EMAIL — PRIMARY ALERT CHANNEL
+==================================================
+
+Email is the primary detailed operational notification.
+
+Send email for configured events such as:
+
+- Low stock
+- Out of stock
+- Shortage
+- Critical shortage
+- Order at risk
+- Order cannot be fulfilled
+- Projected stockout
+- Reorder recommendation
+- Important exception
+- Major inventory issue
+
+Email must contain real information:
+
+Product
+SKU
+Current stock
+Required
+Available
+Shortage
+Affected order
+Priority
+Order value
+Potential loss
+Deadline
+Recommended action
+Reason
+Timestamp
+
+Email must be automatically generated and sent.
+
+NO manual Send button.
+
+Use Supabase Edge Functions.
+
+Never expose SMTP credentials in React.
+
+==================================================
+22. WHATSAPP — CRITICAL ONLY
+==================================================
+
+Use Twilio WhatsApp.
+
+WhatsApp must only be used for CRITICAL events.
+
+Examples:
+
+- Critical shortage
+- Critical order cannot be fulfilled
+- Extremely high-value order at risk
+- Major estimated loss
+- Critical warehouse exception
+
+Do NOT send WhatsApp for normal stock updates or normal low stock.
+
+Flow:
+
+Critical event
+→ Supabase
+→ Edge Function
+→ Twilio
+→ WhatsApp
+
+No user interaction required.
+
+==================================================
+23. SMS — CRITICAL ONLY
+==================================================
+
+Use Twilio SMS.
+
+Only send SMS for CRITICAL events.
+
+Example:
+
+🚨 CRITICAL WAREHOUSE ALERT
+
+Order #1042 at risk.
+
+Product: Wireless Keyboard
+Required: 15
+Available: 2
+Shortage: 13
+
+Potential loss: ₹18,500
+
+Immediate action required.
+
+No manual sending.
+
+==================================================
+24. DESKTOP NOTIFICATIONS
+==================================================
+
+Use Browser Notification API.
+
+Important events should show desktop notifications.
+
+Example:
+
+🚨 Critical Warehouse Shortage
+
+Wireless Keyboard
+
+Available: 2
+Required: 15
+Shortage: 13
+
+Clicking the notification should open the relevant alert/order.
+
+==================================================
+25. NOTIFICATION DECISION ENGINE
+==================================================
+
+Use severity-based routing.
+
+NORMAL:
+→ Website notification
+
+LOW STOCK:
+→ Website
+→ Email if enabled
+
+HIGH:
+→ Website
+→ Desktop if enabled
+→ Email if enabled
+
+CRITICAL:
+→ Website
+→ Desktop if enabled
+→ Email if enabled
+→ WhatsApp if enabled
+→ SMS if enabled
+
+WhatsApp/SMS must NOT spam the user.
+
+==================================================
+26. DUPLICATE NOTIFICATION PROTECTION
+==================================================
+
+Every alert must have a unique event ID.
+
+Do not send the same email/WhatsApp/SMS repeatedly because of:
+
+- React rerender
+- Realtime reconnect
+- Page refresh
+- Component remount
+
+Store notification history.
+
+Only send again when a materially new event occurs or the severity/event changes.
+
+==================================================
+27. NOTIFICATION HISTORY
+==================================================
+
+Store:
+
+Alert ID
+Channel
+Recipient
+Severity
+Message
+Status
+Provider ID
+Created time
+Sent time
+Error
+
+Statuses:
+
+SENT
+FAILED
+DISABLED
+PENDING
+
+Never fake delivery status.
+
+==================================================
+28. GEMINI WAREHOUSE AI
+==================================================
+
+Add:
+
+🤖 Warehouse AI
+
+to the sidebar.
+
+Create a conversational AI assistant connected to Gemini API.
+
+The AI should understand the current warehouse state.
+
+Users can ask:
+
+"Why is Order #1042 at risk?"
+
+"What should I prioritize?"
+
+"Which products need reorder?"
+
+"What is our biggest current loss risk?"
+
+"Which orders are affected by the shortage?"
+
+"What happens if I do nothing?"
+
+"Why did the system allocate stock this way?"
+
+"Which bottleneck should I fix first?"
+
+"Summarize today's warehouse problems."
+
+==================================================
+29. GEMINI CONTEXT
+==================================================
+
+When the application starts:
+
+1. Connect to Supabase.
+2. Load current warehouse state.
+3. Load active critical alerts.
+4. Load relevant inventory.
+5. Load pending/high-risk orders.
+6. Load current exceptions.
+7. Load current recommendations.
+8. Load recent important events.
+9. Build a compact structured warehouse context.
+10. Initialize the AI assistant.
+
+The user should NOT need to explain the warehouse situation manually.
+
+Do NOT blindly send the entire database.
+
+Send a summarized relevant context.
+
+==================================================
+30. LIVE AI CONTEXT
+==================================================
+
+When important data changes:
+
+Inventory
+Orders
+Shortages
+Critical alerts
+Exceptions
+Resolutions
+Potential loss
+
+update the relevant AI context.
+
+The AI should answer using the latest warehouse state.
+
+==================================================
+31. CRITICAL EVENT AI ANALYSIS
+==================================================
+
+When a critical event occurs, optionally generate AI analysis containing:
+
+What happened
+Why it happened
+Affected orders
+Risk
+Possible options
+Recommended operational action
+Consequence of no action
+
+Store the analysis with the alert where appropriate.
+
+==================================================
+32. AI MUST NOT CONTROL CORE CALCULATIONS
+==================================================
+
+Gemini is NOT the source of truth.
+
+Do NOT allow Gemini to determine:
+
+Stock quantity
+Financial calculations
+Order priority
+Allocation quantities
+Notification severity
+
+Those must come from deterministic application logic.
+
+Gemini is for:
+
+Explanation
+Summarization
+Natural-language analysis
+Conversational assistance
+Operational recommendations
+
+If Gemini is unavailable, the warehouse application must continue working.
+
+==================================================
+33. AI SECURITY
+==================================================
+
+Never expose Gemini API key in React.
+
+Use Supabase Edge Functions.
+
+Store API credentials securely.
+
+Do not expose:
+
+Gemini API key
+Twilio Auth Token
+SMTP password
+Supabase service-role key
+
+==================================================
+34. SUPABASE DATABASE
+==================================================
+
+Create a proper relational schema.
+
+Suggested tables:
+
+products
+inventory_transactions
+orders
+order_items
+allocations
+picking
+packing
+quality_checks
+dispatch
+exceptions
+alerts
+notifications
+notification_settings
+warehouse_settings
+ai_context
+ai_analysis
+
+Use:
+
+Primary keys
+Foreign keys
+Timestamps
+Indexes
+Appropriate constraints
+
+Enable Supabase Realtime for relevant tables.
+
+Use Row Level Security appropriately.
+
+==================================================
+35. REAL-TIME DEMO
+==================================================
+
+The entire application must be demonstrable live.
+
+Demo:
+
+1. Add Wireless Keyboard.
+2. Add 20 units.
+3. Create urgent Order #1042 requiring 15.
+4. Create lower-priority Order #1047 requiring 10.
+5. System calculates priority.
+6. System allocates inventory.
+7. Remove stock.
+8. Available stock falls.
+9. Shortage automatically appears.
+10. System identifies affected orders.
+11. System calculates potential loss.
+12. System explains WHY.
+13. System recommends a solution.
+14. Dashboard updates instantly.
+15. Notification Center updates instantly.
+16. Desktop notification appears.
+17. Email sends if enabled.
+18. If CRITICAL, WhatsApp sends if enabled.
+19. If CRITICAL, SMS sends if enabled.
+20. Gemini receives the relevant critical context.
+21. User asks AI:
+    "Why is this order at risk?"
+22. AI explains the situation.
+23. User transfers inventory.
+24. Shortage decreases.
+25. Potential loss recalculates.
+26. Order risk decreases.
+27. Alerts update.
+28. Analytics update.
+29. Issue becomes resolved.
+
+Everything must happen using REAL Supabase data.
+
+==================================================
+36. PERFORMANCE
+==================================================
+
+The application must feel fast.
+
+Use:
+
+- React state efficiently
+- Supabase Realtime
+- Async operations
+- Optimistic updates where safe
+- Debounced search
+- Lazy loading where useful
+- Efficient database queries
+- Proper indexes
+
+Email, Twilio and Gemini calls must not freeze the UI.
+
+Use Edge Functions/background processing for external services.
+
+==================================================
+37. ERROR HANDLING
+==================================================
+
+If email fails:
+
+Warehouse operation still succeeds.
+
+Record:
+
+Email FAILED
+Reason
+
+If WhatsApp fails:
+
+Warehouse operation still succeeds.
+
+Record failure.
+
+If SMS fails:
+
+Warehouse operation still succeeds.
+
+If Gemini fails:
+
+AI displays a clear unavailable message.
+
+Warehouse operations continue normally.
+
+If Supabase fails:
+
+Show a clear connection/error state.
+
+Never silently lose user data.
+
+==================================================
+38. RESPONSIVE UI
+==================================================
+
+The UI should look like a professional warehouse control center.
+
+Use:
+
+- Clean cards
+- Real-time counters
+- Tables
+- Charts
+- Status badges
+- Alert indicators
+- Interactive forms
+- Decision panels
+- Timeline components
+- Notification center
+- AI chat
+- Responsive layout
+
+The design should be modern, fast, polished and suitable for a hackathon presentation.
+
+==================================================
+39. SETTINGS
+==================================================
+
+Settings must include:
+
+Warehouse information
+Company information
+Low-stock thresholds
+Reorder rules
+Alert rules
+Email ON/OFF
+WhatsApp ON/OFF
+SMS ON/OFF
+Desktop notifications ON/OFF
+Email recipient
+WhatsApp number
+SMS number
+Gemini configuration status
+
+Persist settings in Supabase.
+
+Sensitive credentials must be server-side secrets.
+
+==================================================
+40. FINAL SYSTEM BEHAVIOR
+==================================================
+
+The complete system must follow this architecture:
+
+USER ACTION
+↓
+REACT UI
+↓
+SUPABASE
+↓
+REAL-TIME DATA CHANGE
+↓
+CALCULATION ENGINE
+↓
+DECISION ENGINE
+↓
+WHY / EXPLANATION
+↓
+POTENTIAL LOSS
+↓
+RECOMMENDATION
+↓
+ALERT
+↓
+NOTIFICATION ROUTING
+↓
+EMAIL / WHATSAPP / SMS / DESKTOP
+↓
+USER ACTION
+↓
+REAL-TIME RESOLUTION
+↓
+ANALYTICS UPDATE
+↓
+AI CONTEXT UPDATE
+
+The system must continuously answer:
+
+WHAT HAPPENED?
+
+WHY DID IT HAPPEN?
+
+WHAT IS AFFECTED?
+
+WHAT SHOULD I DO?
+
+WHAT HAPPENS IF I DO NOTHING?
+
+HOW MUCH COULD WE LOSE?
+
+HAS THE PROBLEM BEEN RESOLVED?
+
+==================================================
+FINAL HACKATHON GOAL
+==================================================
+
+Do not build "just another inventory management website."
+
+Build an intelligent real-time warehouse decision platform.
+
+The key competitive feature is:
+
+REAL WAREHOUSE DATA
+→ REAL-TIME DETECTION
+→ REAL CALCULATION
+→ EXPLAINABLE DECISION
+→ LOSS/CONSEQUENCE
+→ RECOMMENDATION
+→ AUTOMATIC ALERT
+→ USER ACTION
+→ REAL-TIME RESOLUTION
+→ AI EXPLANATION
+
+Every feature must be functional, persistent, synchronized through Supabase, and suitable for a live hackathon demonstration.
