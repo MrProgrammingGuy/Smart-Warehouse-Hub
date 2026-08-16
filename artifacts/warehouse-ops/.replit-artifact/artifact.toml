@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Warehouse Ops Control Center"
+description = "A real-time warehouse operations and order fulfillment control center with inventory, allocation, workflow tracking, explainable risk, notifications, analytics, and warehouse AI assistance."
+version = "1.0.0"
+id = "artifacts/warehouse-ops"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24181
+
+[services.development]
+run = "pnpm --filter @workspace/warehouse-ops run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/warehouse-ops", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/warehouse-ops/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24181"
+BASE_PATH = "/"
